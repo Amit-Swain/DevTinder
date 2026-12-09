@@ -3,7 +3,9 @@ const express = require('express');
 const app = express();
 
 // This will only handle GET call to /user
-app.get("/user", (req,res)=>{
+app.get("/user/:id/:age", (req,res)=>{
+    // console.log(req.query);
+    console.log(req.params);
     res.send({firstName: "Amit", lastName: "Swain"})
 })
 
