@@ -4,6 +4,8 @@ const { userAuth } = require("../middlewares/auth");
 const ConnectionRequest = require("../models/connectionRequest");
 const User = require("../models/user");
 
+const sendEmail = require("../utils/sendEmail");
+
 requestRouter.post(
   "/request/send/:status/:toUserId",
   userAuth,
@@ -47,6 +49,12 @@ requestRouter.post(
       }
 
       const data = await connectionRequest.save();
+
+      const emailRes = await sendEmail.run(
+        "New Connection Request",
+        `${req.user.firstName} is interested in connecting with you.`
+      );
+      console.log(emailRes);
       res.json({
         message:
           req.user.firstName + " is " + status + " in " + toUser.firstName,
@@ -89,7 +97,7 @@ requestRouter.post(
       connectionRequest.status = status;
 
       const data = await connectionRequest.save();
-      res.json({ message: "Connection request " + status, data});
+      res.json({ message: "Connection request " + status, data });
     } catch (err) {
       res.status(400).send("ERROR : " + err.message);
     }
